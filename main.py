@@ -1,33 +1,27 @@
 #!/usr/bin/env python3
-"""Sum up 6 December's world news in one image — make.fun entry program (v2).
+"""Entry point for the make.fun news-image entry.
 
-Copies the pre-drawn front page (entry.png, in this repository) to
-$MAKEFUN_OUTPUT_DIR/entry.png (default /output/entry.png).
-
-Stdlib only. No network, no randomness: the file is copied byte-for-byte
-with shutil.copyfile, never re-encoded, so two runs write identical bytes.
-If MAKEFUN_OUTPUT_DIR names a file ending in .png it is used as-is,
-otherwise entry.png is written inside that directory.
+Copies the finished cover image (entry.png, sitting next to this file) into
+the output directory make.fun provides, so the grader can find it.
 """
+
 import os
 import shutil
-import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "entry.png"
 
 
 def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if out:
-        dest = out if out.endswith(".png") else os.path.join(out, "entry.png")
-    else:
-        dest = "/output/entry.png"
-    parent = os.path.dirname(dest)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    shutil.copyfile(src, dest)
-    print(dest)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if not out_dir:
+        raise SystemExit("MAKEFUN_OUTPUT_DIR is not set")
+    target = Path(out_dir) / "entry.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SOURCE, target)
+    print("wrote", target)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
