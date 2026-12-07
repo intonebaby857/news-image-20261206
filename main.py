@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sum up 6 December's world news in one image — make.fun entry program.
+"""Sum up 6 December's world news in one image — make.fun entry program (v2).
 
 Copies the pre-drawn front page (entry.png, in this repository) to
 $MAKEFUN_OUTPUT_DIR/entry.png (default /output/entry.png).
